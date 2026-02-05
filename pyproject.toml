@@ -3,17 +3,17 @@ requires = ["setuptools", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project.scripts]
-corpustools = "obfuscator.cli:main"
+corpustools = "corpfuscator.cli:main"
 
 [project]
-name = "obfuscator"
+name = "corpfuscator"
 version = "0.1.0"
 description = "Simple and fast corpus obfuscation based on character permutation (not sufficient for adversarial servers, but just enough for our purpose and faster than Homomorphic Encryption/ML)"
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 authors = [{name = "Elian Carsenat", email = "elian.carsenat@namsor.com"}]
 dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/namsor/obfuscator"
+Homepage = "https://github.com/NAMSOR-SAS/corpfuscator"
