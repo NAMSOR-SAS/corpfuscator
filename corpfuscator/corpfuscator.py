@@ -212,9 +212,9 @@ class Dictionary:
 
 
 
-class Obfuscator :
+class Corpfuscator :
     """
-    Obfuscator class to obfuscate and deobfuscate text using a character mapping and permutations. 
+    Corpfuscator class to obfuscate and deobfuscate text using a character mapping and permutations. 
     Roundtrip processing 195M names with 3k unique characters takes about 30 minutes.
     """
     def __init__(self, most_common_characters, key_name="", iter_count=3, window_size=3):
@@ -252,7 +252,7 @@ class Obfuscator :
         ])
     
     def to_json(self):
-        """Convert the Obfuscator object to a JSON string."""
+        """Convert the Corpfuscator object to a JSON string."""
         return json.dumps({
             'key_name': self.key_name,
             'characters_map': self.characters_map,
@@ -262,7 +262,7 @@ class Obfuscator :
         })
     
     def from_json(self, json_str) :
-        """Load the Obfuscator object from a JSON string."""
+        """Load the Corpfuscator object from a JSON string."""
         data = json.loads(json_str)
         self.key_name = data['key_name']
         self.characters_map = data['characters_map']

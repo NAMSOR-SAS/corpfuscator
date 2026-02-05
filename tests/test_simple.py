@@ -10,15 +10,15 @@
 # 
 
 
-from obfuscator import Obfuscator
+from corpfuscator import Corpfuscator
 
 def test_helloworld_1():
     """
-    Test the Obfuscator class with a simple example.
+    Test the Corpfuscator class with a simple example.
     """
     # corpus = alphabet
     corpus = "abcdefghijklmnopqrstuvwxyz"
-    o = Obfuscator(corpus, iter_count=3, window_size=3)
+    o = Corpfuscator(corpus, iter_count=3, window_size=3)
     o_key =  o.to_json()
     print(o_key)
     clear = "hello world"
@@ -30,18 +30,18 @@ def test_helloworld_1():
 
 def test_json_2():
     """
-    Test the Obfuscator class with JSON serialization.
+    Test the Corpfuscator class with JSON serialization.
     """
     # corpus = alphabet
     corpus = "abcdefghijklmnopqrstuvwxyz"
-    o = Obfuscator(corpus, iter_count=3, window_size=3)
+    o = Corpfuscator(corpus, iter_count=3, window_size=3)
     o_key =  o.to_json()
     print(o_key)
 
     clear = "hello world"
     encrypted = o.obfuscate(clear)
     
-    o2 = Obfuscator([])
+    o2 = Corpfuscator([])
     o2.from_json(o_key)
 
     decrypted2 = o2.deobfuscate(encrypted) 

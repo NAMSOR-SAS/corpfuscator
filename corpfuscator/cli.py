@@ -1,4 +1,4 @@
-import obfuscator
+import corpfuscator
 import argparse
 from collections import Counter
 
@@ -30,14 +30,14 @@ def generate_obfuscator_key(char_counter, key_name, key_file_path, flair_file_pa
     """
     Generate the obfuscator key and write it to a file.
     """
-    o = obfuscator.Obfuscator(char_counter.most_common(), key_name=key_name)
+    o = corpfuscator.Corpfuscator(char_counter.most_common(), key_name=key_name)
     o_key =  o.to_json()
     # write the key to a file
     print(f"save key_name: {key_name} to file {key_file_path}")
     with open(key_file_path, 'w', encoding="UTF8") as f:
         f.write(o_key)
     # create a FLAIR dictionary file
-    dictionary = obfuscator.Dictionary(True)
+    dictionary = corpfuscator.Dictionary(True)
     for c in o.characters_list :
         dictionary.add_item(c)
     dictionary.save(flair_file_path)
@@ -47,7 +47,7 @@ def obfuscate_corpus(input_file_path, output_file_path, obfuscator_key, max_line
     """
     Obfuscate the corpus using the obfuscator key.
     """
-    o2 = obfuscator.Obfuscator([])
+    o2 = corpfuscator.Corpfuscator([])
     o2.from_json(obfuscator_key)
     
     with open(input_file_path, 'r', encoding="UTF8") as f, \
@@ -71,7 +71,7 @@ def deobfuscate_corpus(input_file_path, output_file_path, obfuscator_key, max_li
     """
     Deobfuscate the corpus using the obfuscator key.
     """
-    o2 = obfuscator.Obfuscator([])
+    o2 = corpfuscator.Corpfuscator([])
     o2.from_json(obfuscator_key)
     
     with open(input_file_path, 'r', encoding="UTF8") as f, \
