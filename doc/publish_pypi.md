@@ -74,7 +74,7 @@ python -m twine upload dist/*
 After upload, verify the package installs correctly:
 
 ```bash
-pip install ocorpfuscatoror>=0.1.0
+pip install corpfuscator>=0.1.0
 ```
 
 Or add to `requirements.txt`:
@@ -94,4 +94,4 @@ corpfuscator>=0.1.0
 
 - **PyPI**: https://pypi.org/project/corpfuscator/
 - **Test PyPI**: https://test.pypi.org/project/corpfuscator/
-- **GitHub**: https://github.com/namsor/corpfuscator
+- **GitHub**: https://github.com/NAMSOR-SAS/corpfuscator
