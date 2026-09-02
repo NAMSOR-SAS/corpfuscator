@@ -133,7 +133,7 @@ def main():
         if not args.output_file:
             print("Please provide an output file path to deobfuscate the corpus.")
             return
-        with open("args.key_file", 'r', encoding="UTF8") as f:
+        with open(args.key_file, 'r', encoding="UTF8") as f:
             obfuscator_key = f.read()
             # read the obfuscator key from the key_file    
             deobfuscate_corpus(args.input_file, args.output_file, obfuscator_key, args.max_lines)
